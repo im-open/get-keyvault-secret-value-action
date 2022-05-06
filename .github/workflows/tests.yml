@@ -1,0 +1,69 @@
+name: CI - Tests
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/tests.yml'
+      - 'action.yml'
+
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  # https://docs.github.com/en/actions/using-jobs/using-concurrency#example-using-a-fallback-value
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  # Caution, tests bleed into each other
+  # Limits the amount of jobs we have to spin up
+  integrations:
+    strategy:
+      fail-fast: false
+      matrix:
+        operating-system: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.operating-system }}
+
+    steps:
+      - name: Checkout Action
+        uses: actions/checkout@v3
+
+      - name: Get latest release when main reference is provided 
+        id: resolve-tag
+        uses: ./ # Uses an action in the root directory
+        with:
+          reference: main
+          fallback-to-latest-release-tag-if-default: true
+
+      - run: echo "${{ toJSON(steps.resolve-tag.outputs) }}"
+
+      - name: Assert Failure
+        if: >-
+          ${{ 
+            env.REFERENCE_TAG != 'v1.0.0-test' ||
+            steps.resolve-tag.outputs.result != 'v1.0.0-test' ||
+            steps.resolve-tag.outputs.type != 'branch' ||
+            steps.resolve-tag.outputs.original != 'main' ||
+            steps.resolve-tag.outputs.is-fallback != 'true' 
+          }}
+        run: exit 1
+
+      - name: Get latest release when no reference provided
+        id: resolve-no-tag
+        uses: ./ # Uses an action in the root directory
+        with:
+          fallback-to-latest-release-tag: true
+          fallback-to-workflow-context: true
+
+      - run: echo "${{ toJSON(steps.resolve-no-tag.outputs) }}"
+
+      - name: Assert Failure
+        if: >-
+          ${{ 
+            env.REFERENCE_TAG != 'v1.0.0-test' ||
+            steps.resolve-tag.outputs.result != 'v1.0.0-test' ||
+            steps.resolve-tag.outputs.type != 'branch' ||
+            steps.resolve-tag.outputs.is-fallback != 'true' 
+          }}
+        run: exit 1
+
+      # -------------------------

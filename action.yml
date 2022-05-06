@@ -1,13 +1,9 @@
 name: Get Azure KeyVault secret value
-description: Output Azure KeyVault secret value
+description: Output Azure KeyVault secret value if enabled
 
 inputs:
   vault-name:
     description: Azure KeyVault name
-    required: true
-
-  subscription-id:
-    description: Azure subscription ID
     required: true
 
   secret-name:
@@ -16,6 +12,10 @@ inputs:
 
   env-variable-name:
     description: Create environment variable with secret value
+    required: false
+
+  subscription-id:
+    description: Azure subscription ID
     required: false
 
   azure-credentials:
@@ -44,10 +44,10 @@ runs:
       working-directory: ${{ github.action_path }}
       run: >-
         ./get-keyvault-secret-value.ps1 
-        -subscription ${{ inputs.subscription-id }}
+        -subscription '${{ inputs.subscription-id }}'
         -vaultName ${{ inputs.vault-name }}
         -secretName ${{ inputs.secret-name }}
-        -envVarName ${{ inputs.env-variable-name }}
+        -envVarName '${{ inputs.env-variable-name }}'
 
     - name: Azure logout
       if: always() && steps.login.outcome == 'success'
