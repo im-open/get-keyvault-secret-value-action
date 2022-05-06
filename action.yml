@@ -1,0 +1,58 @@
+name: Get Azure KeyVault secret value
+description: Output Azure KeyVault secret value
+
+inputs:
+  vault-name:
+    description: Azure KeyVault name
+    required: true
+
+  subscription-id:
+    description: Azure subscription ID
+    required: true
+
+  secret-name:
+    description: Secret name
+    required: true
+
+  env-variable-name:
+    description: Create environment variable with secret value
+    required: false
+
+  azure-credentials:
+    description: Azure credentials if you are not logging into Azure outside of this action
+    required: false
+
+outputs:
+  result:
+    description: Masked secret value
+    value: ${{ steps.get-secret-value.outputs.result }}
+  
+runs:
+  using: composite
+  steps:
+    - name: AZ Login
+      id: login
+      if: inputs.azure-credentials
+      uses: azure/login@v1
+      with:
+        creds: ${{ inputs.azure-credentials }}
+
+    # https://docs.microsoft.com/en-us/cli/azure/webapp/deployment/slot?view=azure-cli-latest#az-webapp-deployment-slot-list
+    - name: Get source slot information 
+      id: get-secret-value
+      shell: pwsh
+      working-directory: ${{ github.action_path }}
+      run: >-
+        ./get-keyvault-secret-value.ps1 
+        -subscription ${{ inputs.subscription-id }}
+        -vaultName ${{ inputs.vault-name }}
+        -secretName ${{ inputs.secret-name }}
+        -envVarName ${{ inputs.env-variable-name }}
+
+    - name: Azure logout
+      if: always() && steps.login.outcome == 'success'
+      shell: bash
+      run: |
+        az logout
+        az cache purge
+        az account clear
