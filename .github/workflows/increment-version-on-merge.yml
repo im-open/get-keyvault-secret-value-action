@@ -1,10 +1,5 @@
 name: Increment Version on Merge
 on:
-  # TODO: change back to pull request after initial prototype is complete
-  # pull_request_target:
-    # types: [closed]
-  workflow_dispatch:
-    
   push:
     branches:
       - main
