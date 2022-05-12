@@ -37,7 +37,6 @@ runs:
       with:
         creds: ${{ inputs.azure-credentials }}
 
-    # https://docs.microsoft.com/en-us/cli/azure/webapp/deployment/slot?view=azure-cli-latest#az-webapp-deployment-slot-list
     - name: Get source slot information 
       id: get-secret-value
       shell: pwsh
