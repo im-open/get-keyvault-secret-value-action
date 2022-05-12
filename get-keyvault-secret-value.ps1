@@ -9,7 +9,7 @@ param (
   [string]$subscription
 )
 
-Write-Output "::debug::Retrieving secret value [${secretName}] from [${vaultName}]"
+Write-Output "Retrieving secret value [${secretName}] from [${vaultName}]"
 
 $arguments = 
   "--name", $secretName, 
@@ -37,5 +37,5 @@ Write-Output "::set-output name=result::$($secret.value)"
 if ($envVarName) {
   # https://www.jamescroft.co.uk/setting-github-actions-environment-variables-in-powershell/
   echo "${envVarName}=$($secret.value)" | Out-File -FilePath $Env:GITHUB_ENV -Encoding utf-8 -Append
-  Write-Output "::debug::Environment variable [${envVarName}] output with secret value"
+  Write-Output "Environment variable [${envVarName}] output with secret value"
 }
