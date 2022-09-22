@@ -1,3 +1,5 @@
+[![Increment Version on Merge](https://github.com/im-open/get-keyvault-secret-value-action/actions/workflows/increment-version-on-merge.yml/badge.svg)](https://github.com/im-open/get-keyvault-secret-value-action/actions/workflows/increment-version-on-merge.yml)
+
 # Get Azure KeyVault secret value
 
 Output Azure KeyVault secret value if enabled
