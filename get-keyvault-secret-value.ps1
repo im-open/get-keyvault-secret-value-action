@@ -32,7 +32,7 @@ if (!$secret.attributes.enabled) {
 Write-Output "::add-mask::$($secret.value)"
 
 # Generate outputs
-Write-Output "::set-output name=result::$($secret.value)"
+Write-Output "result=$($secret.value)" >> $GITHUB_OUTPUT
 
 if ($envVarName) {
   # https://www.jamescroft.co.uk/setting-github-actions-environment-variables-in-powershell/
