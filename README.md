@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get 
-        uses: im-enrollment/get-keyvault-secret-value-action@latest
+        uses: im-enrollment/get-keyvault-secret-value-action@v1
         with:
           vault-name: BDAIM-S-NA26-KV
           secret-name: John-Hancock

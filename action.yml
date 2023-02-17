@@ -11,7 +11,7 @@ inputs:
     required: true
 
   env-variable-name:
-    description: Create environment variable with secret value
+    description: Create environment variable with the secret value
     required: false
 
   subscription-id:
