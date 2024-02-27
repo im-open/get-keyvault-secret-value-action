@@ -32,14 +32,12 @@ jobs:
         uses: im-open/git-version-lite@v3
         id: version
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           default-release-type: major
 
       - name: Create version tag, create or update major, minor, and latest tags
         uses: im-open/create-tags-action@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          sha: ${{ steps.version.outputs.NEXT_VERSION_SHA }}
           target-tag: ${{ steps.version.outputs.NEXT_VERSION }}
           include-major: true
           include-major-minor: true
