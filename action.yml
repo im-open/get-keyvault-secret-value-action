@@ -33,7 +33,7 @@ runs:
     - name: AZ Login
       id: login
       if: inputs.azure-credentials
-      uses: azure/login@v1
+      uses: azure/login@v2
       with:
         creds: ${{ inputs.azure-credentials }}
 
